@@ -4,331 +4,525 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kardia Bible Study</title>
-<meta name="claude:search" content="A two page website for a small communal Bible study: a home landing page and an about page. Full width photo hero, alternating image and text bands in deep teal and pale blue, a call to join, and a dark footer. Church small group or discipleship community site.">
+<meta name="claude:search" content="A two page website for a small communal Bible study: a home page and an about page. Arch framed photos, a scrolling strip of themes, stepped stat bars, illustrated pillar cards, a members carousel, Saturday gathering cards and a closing invitation, in deep teal, pale blue and sage. Church small group or discipleship community site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, warm, unhurried; a small table, not a stage
-   IDEA: a printed invitation to a weekly gathering
-   PICTURE: her own photos of the group around the table, full bleed
-   COLOUR and TYPE: deep teal #1a2e35, mist #e4f1f6, slate button #5b91a3; Google Sans
-   LAYOUT: Figma frames at 1280, alternating image/text bands, stacking under 820px */
-:root{--deep:#1a2e35;--deep2:#111b1e;--mist:#e4f1f6;--panel:#31505a;--btn:#5b91a3;--btnh:#4d8193;--foot:#081216;--sky:#a9dcee;--sky2:#6fb5c8;--slate:#2f4b54;--muted:#4f5f64;color-scheme:light}
+/* VOICE: warm, unhurried, welcoming; a table, not a stage
+   IDEA: an invitation card set, arches like doorways and windows
+   PICTURE: her own photos framed in arches, her four pillar illustrations
+   COLOUR and TYPE: deep teal, pale blue paper, sage and sky accents; Google Sans
+   LAYOUT: feminist.framer.website rhythm, Kardia brand; centred, proportional on wide screens */
+:root{--deep:#2b4851;--deeper:#1f363d;--paper:#eef6f9;--mist:#e4f1f6;--white:#fff;--blue:#5b91a3;--blueh:#4d8193;--sky:#a9dcee;--sage:#a8ae9c;--sagel:#d3d8c8;--ink:#1d2f35;--muted:#56676c;--foot:#081216;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;font:400 16px/1.5 "Google Sans","Google Sans Flex","Product Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:var(--foot);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font:400 16px/1.5 "Google Sans","Google Sans Flex","Product Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{width:min(1080px,100% - 2*max(5vw,20px));margin-inline:auto}
-h1,h2{font-weight:400;margin:0;letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:clamp(34px,3.9vw,50px);line-height:1.06}
 p{margin:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;border-radius:5px;font-size:16px;text-decoration:none;background:var(--btn);color:#fff;border:1.5px solid var(--btn);transition:background .2s,border-color .2s,color .2s}
-.btn:hover{background:var(--btnh);border-color:var(--btnh)}
-.btn.ghost{background:transparent;border-color:#fff}
-.btn.ghost:hover{background:#fff;color:var(--deep)}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(32px,3.6vw,52px);line-height:1.04}
+.wrap{width:min(max(1160px,76vw),100% - 2*max(5vw,20px));margin-inline:auto}
+.band{padding:clamp(72px,9vw,128px) 0}
+.tag{position:relative;display:inline-block;background:var(--blue);color:#fff;font-size:14px;font-weight:500;padding:8px 12px;margin-bottom:22px}
+.tag::after{content:"";position:absolute;right:0;bottom:-10px;border-left:12px solid transparent;border-top:10px solid #3e6f80}
+.btn{display:inline-flex;align-items:stretch;min-height:52px;text-decoration:none;font-size:16px;font-weight:500;background:var(--blue);color:#fff;transition:background .2s}
+.btn span{display:flex;align-items:center;padding:0 22px}
+.btn i{display:grid;place-items:center;width:52px;background:var(--sky);color:var(--deep);font-style:normal;transition:transform .25s}
+.btn i svg{width:18px;height:18px}
+.btn:hover{background:var(--blueh)}.btn:hover i{transform:translateX(3px)}
+.btn.light{background:var(--mist);color:var(--deep)}.btn.light i{background:var(--blue);color:#fff}
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.arch{border-radius:999px 999px 0 0;overflow:hidden}
+.arch img{width:100%;height:100%;object-fit:cover}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
 .view[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
+<!-- ============ NAV ============ -->
 <style>
-.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
-.nav.solid{background:rgba(10,20,24,.92);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
-.logo img{height:36px;width:auto}
-.links{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:15px}
-.links a{text-decoration:none;opacity:.92}
-.links a:hover,.links a[aria-current]{opacity:1;color:var(--sky)}
-.nav .btn{min-height:40px;padding:0 16px;font-size:15px}
-.menu{display:none;background:none;border:0;color:#fff;width:44px;height:44px;padding:10px;cursor:pointer}
-.menu span{display:block;height:2px;background:currentColor;margin:5px 0;transition:transform .25s,opacity .25s}
-@media(max-width:820px){
- .menu{display:block}
- .nav .btn.top{display:none}
- .links{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;background:rgba(10,20,24,.97);padding:8px max(5vw,20px) 24px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
- .links a{display:block;padding:14px 0;font-size:18px;border-bottom:1px solid rgba(255,255,255,.08)}
- .links li.cta{display:block;padding-top:16px}.links li.cta a{border:0;display:flex}
- .nav.open .links{opacity:1;transform:none;pointer-events:auto}
- .nav.open{background:rgba(10,20,24,.97)}
- .nav.open .menu span:nth-child(1){transform:translateY(7px) rotate(45deg)}
- .nav.open .menu span:nth-child(2){opacity:0}
- .nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-}
-@media(min-width:821px){.links li.cta{display:none}}
+.nav{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:30;width:min(521px,100% - 24px);background:var(--mist);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.16)}
+.nav .bar{display:flex;align-items:center;justify-content:space-between;height:77px;padding:0 50px}
+.nav .logo img{height:32px;width:auto}
+.menu{background:none;border:0;color:#111;width:44px;height:44px;margin-right:-12px;padding:12px;cursor:pointer;display:grid;place-content:center;gap:4px}
+.menu span{display:block;width:18px;height:2px;background:currentColor;transition:transform .25s,opacity .25s}
+.nav.open .menu span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav.open .menu span:nth-child(2){opacity:0}
+.nav.open .menu span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.nav.open .drawer{grid-template-rows:1fr}
+.drawer>div{overflow:hidden}
+.drawer .in{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 50px 24px}
+.links{list-style:none;margin:0;padding:0}
+.links a{display:block;padding:9px 0;font-weight:600;font-size:16px;text-decoration:none}
+.links a:hover,.links a[aria-current]{color:var(--blue)}
+@media(max-width:820px){.nav{left:0;transform:none;width:100%;box-shadow:0 1px 0 rgba(0,0,0,.12)}body{padding-top:77px}html{scroll-padding-top:77px}}
+@media(max-width:480px){.nav .bar,.drawer .in{padding-inline:24px}.drawer .in{flex-direction:column;align-items:stretch}}
 </style>
 <header class="nav" id="nav">
- <div class="wrap">
-  <a class="logo" href="#home" aria-label="Kardia Bible Study home"><img src="img/logo.svg" alt="Kardia Bible Study" width="100" height="36"></a>
-  <ul class="links" id="links">
-   <li><a href="#about" data-v="about">About</a></li>
-   <li><a href="#gatherings">Gatherings</a></li>
-   <li><a href="#expect">What to Expect</a></li>
-   <li><a href="#reflections">Reflections</a></li>
-   <li class="cta"><a class="btn" href="#join">Join Us</a></li>
-  </ul>
-  <a class="btn top" href="#join">Join Us</a>
-  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+ <div class="bar">
+  <a class="logo" href="#home" aria-label="Kardia Bible Study home"><img src="img/logo-dark.svg" alt="Kardia Bible Study" width="88" height="32"></a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
  </div>
+ <div class="drawer" id="drawer"><div><div class="in">
+  <ul class="links">
+   <li><a href="#about" data-v="about">About Us</a></li>
+   <li><a href="#schedule">Schedule</a></li>
+   <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn" href="#join"><span>Join our community</span></a>
+ </div></div></div>
 </header>
 
-<style>
-.hero{position:relative;min-height:min(100svh,840px);display:flex;align-items:flex-end;padding:120px 0 clamp(56px,8vw,96px);overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.05) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 75%,rgba(0,0,0,.78) 100%)}
-.hero .wrap{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.hero h1{font-size:clamp(42px,5.6vw,66px);line-height:1.02;font-weight:500}
-.hero p{max-width:640px;margin-top:14px;font-size:clamp(15px,1.3vw,16.5px);line-height:1.45}
-.hero .acts{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:6px}
-@media(max-width:600px){.hero .acts{width:100%}.hero .acts .btn{flex:1}}
-</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
+ <symbol id="star" viewBox="0 0 40 40"><path d="M20 0c1.6 10.4 9.6 18.4 20 20-10.4 1.6-18.4 9.6-20 20C18.4 29.6 10.4 21.6 0 20 10.4 18.4 18.4 10.4 20 0Z"/></symbol>
+</defs></svg>
 
 <!-- ================= HOME ================= -->
 <main class="view" id="v-home">
- <section class="hero" id="top">
-  <img src="img/hero-home.jpg" alt="Members of the study sitting around a table with open books" fetchpriority="high">
-  <div class="wrap">
-   <div>
-    <h1>Rooted in wisdom.<br>Built in community.</h1>
-    <p>We are a discipleship community focused on embodied wisdom, the Kingdom of God, and shared life in Christ. Walk through our pathway in order or jump straight into what you need today</p>
-   </div>
-   <div class="acts"><a class="btn" href="#join">Join Us</a><a class="btn ghost" href="#reflections">Latest Study</a></div>
-  </div>
- </section>
 
 <style>
-.band{padding:clamp(56px,7.5vw,96px) 0}
-.band.deep{background:var(--deep);color:#fff}
-.band.deep h2{color:var(--sky)}
-.band.mist{background:var(--mist);color:var(--muted)}
-.band.mist h2{color:var(--slate)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,9vw,106px);align-items:center}
-.split .txt p{margin-top:14px;max-width:480px;font-size:16px;line-height:1.45}
-.split .txt .btn{margin-top:26px}
-.split img{width:100%;aspect-ratio:476/308;object-fit:cover;border-radius:6px}
-.split.flip .pic{order:-1}
-@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr);gap:28px}.split .pic{order:-1}}
+.hero{background:var(--deep);color:var(--mist);padding:clamp(108px,10vw,140px) 0 clamp(64px,7vw,104px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:end}
+.hero .mark{width:46px;height:46px;fill:var(--sky);margin-bottom:28px}
+.hero h1{font-size:clamp(46px,6.4vw,104px);line-height:.96;letter-spacing:-.04em}
+.hero .sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end;margin-top:clamp(28px,3vw,44px);padding-left:clamp(0px,14%,180px)}
+.hero .sub .btn{justify-self:start}
+.hero .sub p{font-size:clamp(16px,1.25vw,19px);line-height:1.4;max-width:440px;color:#d2e6ee}
+.hero .pic{aspect-ratio:3/4;width:min(100%,460px);justify-self:end;position:relative}
+.hero .pic .arch{height:100%;border:10px solid var(--sky);border-bottom:0}
+.hero .pic .arch img{object-position:58% 60%}
+.hero .pic::after{content:"";position:absolute;inset:auto auto -18px -18px;width:70px;height:70px;background:var(--sage);clip-path:path("M35 0c2.8 18.2 16.8 32.2 35 35-18.2 2.8-32.2 16.8-35 35C32.2 51.8 18.2 37.8 0 35 18.2 32.2 32.2 18.2 35 0Z")}
+@media(max-width:820px){.hero{padding-top:clamp(36px,8vw,56px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .sub{padding-left:0;grid-template-columns:minmax(0,1fr)}.hero .pic{justify-self:start;width:min(100%,420px)}}
 </style>
- <section class="band deep" id="gatherings">
-  <div class="wrap split">
-   <div class="txt">
-    <h2>Come into the conversation<br>as you are</h2>
-    <p>Reach out to join our table, get the weekly study guide, and step into honest conversation around Scripture without debate or performance.</p>
-   </div>
-   <div class="pic"><img src="img/group-wide.jpg" alt="The group seated in a circle around a round table in a brick walled room" loading="lazy"></div>
-  </div>
- </section>
-
- <section class="band mist" id="expect">
-  <div class="wrap split flip">
-   <div class="pic"><img src="img/reading.jpg" alt="Hands holding an open book at the table" loading="lazy"></div>
-   <div class="txt">
-    <h2>Read, listen, and learn side by side each week</h2>
-    <p>We gather regularly to walk through our 2027 reading and study plan across Wisdom, The Kingdom of God, and Community, pairing Scripture with free resources from The Bible Project and Practicing the Way, along with books from voices like John Mark Comer, Tyler Staton, N.T. Wright, and Lucy Peppiatt.</p>
+<section class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <svg class="mark" aria-hidden="true"><use href="#star"/></svg>
+   <h1>Living by God’s Wisdom &amp; His Love.</h1>
+   <div class="sub">
+    <p>Welcome to a discipleship community focused on embodied wisdom, the Kingdom of God, and shared life in Christ. Walk through our pathway in order or jump straight into what you need today</p>
+    <a class="btn" href="#join"><span>Join Us</span><i><svg><use href="#arr"/></svg></i></a>
    </div>
   </div>
- </section>
-
- <section class="band deep" id="reflections">
-  <div class="wrap split">
-   <div class="txt">
-    <h2>Turn what we read into shared daily habits</h2>
-    <p>We care more about who we are becoming than how much we know. Together we turn each week's study into simple, practical rhythms that reflect God's Kingdom on earth, anchored in Deuteronomy 4:6.</p>
-    <a class="btn" href="#join">View Weekly Guides</a>
-   </div>
-   <div class="pic"><img src="img/support.jpg" alt="A woman resting her hand on a friend's shoulder" loading="lazy"></div>
-  </div>
- </section>
-
- <section class="band mist">
-  <div class="wrap split flip">
-   <div class="pic"><img src="img/volunteers.jpg" alt="Volunteers serving food to a man on crutches" loading="lazy"></div>
-   <div class="txt">
-    <h2>Grow over time in a community that knows you</h2>
-    <p>Stay grounded over the long haul through shared prayer, honest check-ins, and steady reflection as we learn to live out God's wisdom day by day.</p>
-   </div>
-  </div>
- </section>
+  <div class="pic"><div class="arch"><img src="img/hero-reading.jpg" alt="A young woman smiling as she reads her Bible" fetchpriority="high"></div></div>
+ </div>
+</section>
 
 <style>
-.ctab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--panel);min-height:clamp(380px,39vw,500px)}
-.ctab .pic{position:relative;min-height:300px}
-.ctab .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ctab .txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,5vw,72px) max(5vw,20px) clamp(40px,5vw,72px) clamp(32px,5.6vw,72px);max-width:620px}
-.ctab h2{color:#fff}
-.ctab p{margin-top:14px;line-height:1.4}
-.ctab .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-@media(max-width:820px){.ctab{grid-template-columns:minmax(0,1fr)}}
-/* stop the image and text halves stretching on wide screens */
-@media(min-width:1400px){.ctab,.founders{padding:72px max(60px,(100% - 1080px)/2);gap:0;min-height:0}.ctab .pic,.founders .pic{border-radius:8px;overflow:hidden;min-height:440px}.ctab .txt,.founders .txt{padding-right:0}}
+.ticker{background:var(--deeper);overflow:hidden;padding:14px 0}
+.track{display:flex;gap:12px;width:max-content;animation:tick 38s linear infinite}
+.ticker:hover .track,.fticker:hover .track{animation-play-state:paused}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;font-size:15px;font-weight:500;white-space:nowrap;color:var(--deep)}
+.chip svg{width:14px;height:14px;fill:currentColor}
+.c1{background:var(--sky)}.c2{background:var(--sagel)}.c3{background:var(--mist)}.c4{background:var(--blue);color:#fff}
+@keyframes tick{to{transform:translateX(-50%)}}
 </style>
- <section class="ctab" id="join">
-  <div class="pic"><img src="img/toast.jpg" alt="Friends raising glasses together over a shared meal" loading="lazy"></div>
-  <div class="txt">
-   <h2>Find Your Place<br>at the Table</h2>
+<div class="ticker" aria-label="Our themes: Wisdom, The Kingdom of God, Community, Practice, Prayer, Scripture">
+ <div class="track" id="track" aria-hidden="true"></div>
+</div>
+
+<style>
+.expect{background:var(--paper);overflow:hidden}
+.expect .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.expect .top p{color:var(--muted);font-size:17px;line-height:1.45;max-width:440px;justify-self:end}
+.stairs{display:grid;gap:14px;margin-top:clamp(48px,6vw,80px)}
+.step{justify-self:end;display:flex;align-items:center;gap:clamp(16px,2vw,28px);height:clamp(84px,8vw,112px);padding-left:clamp(24px,4vw,56px);border-radius:999px 0 0 999px;width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1);overflow:hidden;white-space:nowrap}
+.step b{font-size:clamp(40px,4.6vw,68px);font-weight:500;letter-spacing:-.03em;line-height:1}
+.step span{font-size:clamp(14px,1.1vw,16px);font-weight:500;max-width:220px;white-space:normal;line-height:1.25}
+.s1{background:var(--sky);color:var(--deep)}.s2{background:var(--blue);color:#fff}.s3{background:var(--deep);color:var(--mist)}
+.stairs.in .s1{width:min(46%,640px)}.stairs.in .s2{width:min(64%,900px)}.stairs.in .s3{width:min(82%,1160px)}
+@media(max-width:700px){.expect .top{grid-template-columns:minmax(0,1fr)}.expect .top p{justify-self:start}.stairs.in .s1{width:72%}.stairs.in .s2{width:86%}.stairs.in .s3{width:100%}}
+@media (prefers-reduced-motion:reduce){.step{width:auto}.s1{width:min(46%,640px)}.s2{width:min(64%,900px)}.s3{width:min(82%,1160px)}}
+</style>
+<section class="band expect" id="expect">
+ <div class="wrap top reveal">
+  <div><span class="tag">What to expect</span><h2>A Shared Way Of Walking Together.</h2></div>
+  <p>Read, listen, and learn side by side each week, through our 2027 reading and study plan across Wisdom, The Kingdom of God, and Community.</p>
+ </div>
+ <div class="stairs" id="stairs">
+  <div class="step s1"><b>2</b><span>Gatherings every Saturday</span></div>
+  <div class="step s2"><b>3</b><span>Study themes in our 2027 plan</span></div>
+  <div class="step s3"><b>12</b><span>Members around the table</span></div>
+ </div>
+</section>
+
+<style>
+.verse{background:var(--white);border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;margin-top:-1px}
+.verse .wrap{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,.9fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);align-items:center}
+.verse .ref{font-size:14px;font-weight:700;color:var(--deep)}
+.verse .ref small{display:block;font-weight:400;color:var(--muted);margin-top:4px;font-size:13px}
+.verse .arch{aspect-ratio:4/5;background:var(--sky)}
+.verse .arch img{object-position:50% 50%}
+.verse blockquote{margin:0;font-size:clamp(26px,2.9vw,44px);line-height:1.16;letter-spacing:-.02em;color:var(--deep);font-weight:500}
+@media(max-width:860px){.verse .wrap{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.verse .ref{grid-column:1/-1}.verse blockquote{font-size:clamp(22px,5vw,30px)}}
+@media(max-width:520px){.verse .wrap{grid-template-columns:minmax(0,1fr)}.verse .arch{width:60%}}
+</style>
+<section class="band verse">
+ <div class="wrap reveal">
+  <p class="ref">Our anchor<small>Deuteronomy 4:6, NKJV</small></p>
+  <div class="arch"><img src="img/reading.jpg" alt="Hands holding an open book" loading="lazy"></div>
+  <blockquote>“Therefore be careful to observe them; for this is your wisdom and your understanding in the sight of the peoples.”</blockquote>
+ </div>
+</section>
+
+<style>
+.pillars{background:var(--deep);color:var(--mist);overflow-x:clip}
+.pillars .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:end}
+.pillars .head h2{text-align:right;color:var(--mist)}
+.pgrid{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.pcard{display:flex;flex-direction:column;background:var(--mist);color:var(--deep)}
+.pcard img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--mist)}
+.pcard div{flex:1;padding:18px 20px 22px}
+.pcard h3{font-size:clamp(20px,1.7vw,24px);line-height:1.15}
+.pcard p{margin-top:8px;font-size:15px;line-height:1.35}
+.pcard:nth-child(1) div{background:var(--sky)}.pcard:nth-child(2) div{background:var(--sagel)}.pcard:nth-child(3) div{background:#cfe0e6}.pcard:nth-child(4) div{background:var(--sage);color:var(--ink)}
+.pgrid.anim .pcard{opacity:0;transform:translateX(90px);transition:opacity .6s ease,transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*140ms)}
+.pgrid.anim.in .pcard{opacity:1;transform:none}
+@media(max-width:960px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.pillars .head{grid-template-columns:minmax(0,1fr)}.pillars .head h2{text-align:left}}
+@media(max-width:560px){.pgrid{grid-template-columns:minmax(0,1fr)}.pcard{flex-direction:row}.pcard img{width:120px;height:120px;flex:none;align-self:flex-start}.pcard div{display:flex;flex-direction:column;justify-content:center;min-height:120px}}
+</style>
+<section class="band pillars" id="pillars">
+ <div class="wrap">
+  <div class="head reveal"><div><span class="tag">Our pillars</span></div><h2>Four Rhythms That Shape Our Shared Life.</h2></div>
+  <ul class="pgrid" id="pgrid">
+   <li class="pcard"><img src="img/icons/wisdom.png" alt="Tree illustration" loading="lazy" width="400" height="400"><div><h3>Wisdom</h3><p>Discerning God's way in real decisions and daily pressures.</p></div></li>
+   <li class="pcard"><img src="img/icons/kingdom.png" alt="Illustration of Jesus" loading="lazy" width="400" height="400"><div><h3>The Kingdom of God</h3><p>Letting Jesus' reign reshape how we treat money, rest, justice, and ordinary days.</p></div></li>
+   <li class="pcard"><img src="img/icons/community.png" alt="Illustration of friends helping one another up" loading="lazy" width="400" height="400"><div><h3>Community</h3><p>Growing in honesty, prayer, and shared life side by side.</p></div></li>
+   <li class="pcard"><img src="img/icons/practice.png?v=3" alt="Illustration of two people holding hands" loading="lazy" width="400" height="400"><div><h3>Practice</h3><p>Pairing Scripture with weekly study guides so faith moves from our heads into our habits.</p></div></li>
+  </ul>
+ </div>
+</section>
+
+<style>
+.story{background:var(--paper)}
+.story h2{font-size:clamp(34px,4.4vw,64px);max-width:15ch}
+.story .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);margin-top:clamp(-120px,-6vw,-40px);align-items:end}
+.story .small{font-size:13px;line-height:1.5;color:var(--muted);max-width:240px;align-self:start;margin-top:clamp(140px,12vw,200px)}
+.story .arch{aspect-ratio:3/4;grid-column:2;background:var(--sky)}
+.story .arch img{object-position:50% 30%}
+.story .big{font-size:clamp(20px,1.8vw,28px);line-height:1.25;color:var(--deep);font-weight:500}
+.story .big a{display:inline-block;margin-top:22px;font-size:16px;color:var(--blue);text-underline-offset:4px}
+@media(max-width:860px){.story .grid{grid-template-columns:minmax(0,1fr);margin-top:32px}.story .arch{grid-column:auto;width:min(100%,420px);order:-1}.story .small{margin-top:0;max-width:none}}
+</style>
+
+
+<style>
+.grow{background:var(--mist)}
+.grow .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:end}
+.grow .head h2{text-align:right}
+.grow .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);margin-top:clamp(40px,5vw,64px);align-items:stretch}
+.grow .photo{position:relative;min-height:420px}
+.grow .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grow .photo::after{content:"";position:absolute;left:-16px;bottom:-16px;width:64px;height:64px;background:var(--blue);clip-path:path("M32 0c2.6 16.6 15.4 29.4 32 32-16.6 2.6-29.4 15.4-32 32C29.4 47.4 16.6 34.6 0 32 16.6 29.4 29.4 16.6 32 0Z")}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:center}
+.list li{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr);gap:16px 20px;padding:clamp(22px,2.6vw,34px) 0;border-bottom:1px solid #bcd3db}
+.list li:first-child{border-top:1px solid #bcd3db}
+.list svg{width:18px;height:18px;fill:var(--deep);margin-top:6px}
+.list h3{font-size:clamp(21px,1.9vw,28px);line-height:1.1;color:var(--deep)}
+.list p{color:var(--muted);font-size:15px;line-height:1.4}
+.grow .intro{margin-top:18px;color:var(--muted);max-width:440px;font-size:16px;line-height:1.45}
+@media(max-width:860px){.grow .head,.grow .body{grid-template-columns:minmax(0,1fr)}.grow .head h2{text-align:left}.grow .photo{min-height:0;aspect-ratio:3/2}}
+@media(max-width:520px){.list li{grid-template-columns:24px minmax(0,1fr)}.list p{grid-column:2}}
+</style>
+<section class="band grow" id="grow">
+ <div class="wrap">
+  <div class="head reveal"><div><span class="tag">Growing together</span></div><h2>Grow Over Time In A Community That Knows You.</h2></div>
+  <div class="body">
+   <div class="photo reveal"><img src="img/volunteers.jpg" alt="Volunteers serving food to a man on crutches" loading="lazy"></div>
+   <div class="reveal">
+    <ul class="list">
+     <li><svg aria-hidden="true"><use href="#star"/></svg><h3>Shared Prayer</h3><p>Carrying one another's needs and joys to God, together.</p></li>
+     <li><svg aria-hidden="true"><use href="#star"/></svg><h3>Honest Check Ins</h3><p>Space to say how we are really doing, and be known.</p></li>
+     <li><svg aria-hidden="true"><use href="#star"/></svg><h3>Steady Reflection</h3><p>Learning to live out God's wisdom day by day.</p></li>
+    </ul>
+    <p class="intro">Stay grounded over the long haul through shared prayer, honest check ins, and steady reflection as we learn to live out God's wisdom day by day.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.people{background:var(--deep);color:var(--mist)}
+.people .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:end}
+.people .head h2{text-align:right;color:var(--mist)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(40px,5vw,64px);padding-bottom:6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.mcard{flex:0 0 clamp(240px,22vw,320px);scroll-snap-align:start;display:flex;flex-direction:column}
+.mcard img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.mcard div{flex:1;padding:16px 18px 20px;color:var(--deep)}
+.mcard b{display:block;font-weight:500;font-size:18px;line-height:1.2}
+.mcard span{font-size:14px}
+.mcard:nth-child(4n+1) div{background:var(--sky)}
+.mcard:nth-child(4n+2) div{background:var(--sagel)}
+.mcard:nth-child(4n+3) div{background:#cfe0e6}
+.mcard:nth-child(4n+4) div{background:var(--mist)}
+.ctrl{display:flex;justify-content:center;gap:10px;margin-top:28px}
+.ctrl button{width:52px;height:52px;border:0;background:var(--sky);color:var(--deep);cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.ctrl button:hover{background:var(--mist)}
+.ctrl svg{width:20px;height:20px}.ctrl .prev svg{transform:scaleX(-1)}
+@media(max-width:700px){.people .head{grid-template-columns:minmax(0,1fr)}.people .head h2{text-align:left}.mcard{flex-basis:78%}}
+</style>
+<section class="band people" id="people">
+ <div class="wrap">
+  <div class="head reveal"><div><span class="tag">Our members</span></div><h2>Meet The People Around The Table.</h2></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Members, scroll sideways"></div>
+  <div class="ctrl"><button class="prev" id="prev" aria-label="Previous members"><svg><use href="#arr"/></svg></button><button id="next" aria-label="Next members"><svg><use href="#arr"/></svg></button></div>
+ </div>
+</section>
+
+<style>
+.gather{background:var(--paper)}
+.gather .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;align-items:end}
+.gather .head h2{text-align:right}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);margin-top:clamp(40px,5vw,64px)}
+.gcard{display:flex;flex-direction:column;background:var(--white)}
+.gcard .t{padding:22px 22px 26px;min-height:132px;display:flex;align-items:flex-end}
+.gcard h3{font-size:clamp(22px,2vw,30px);line-height:1.1;color:var(--deep)}
+.gcard:nth-child(1) .t{background:var(--sky)}.gcard:nth-child(2) .t{background:var(--sagel)}.gcard:nth-child(3) .t{background:#cfe0e6}
+.gcard p{padding:20px 22px 0;color:var(--muted);font-size:15px;line-height:1.45;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 22px 0;padding-top:16px;border-top:1px solid #dbe6ea;font-size:14px;color:var(--deep)}
+.meta span{white-space:nowrap}
+.gcard a{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding:16px 22px;text-decoration:none;font-weight:500;background:var(--deep);color:var(--mist);transition:background .2s}
+.gcard a:hover{background:var(--blue)}
+.gcard a svg{width:20px;height:20px;transition:transform .25s}.gcard a:hover svg{transform:translateX(4px)}
+@media(max-width:900px){.ggrid{grid-template-columns:minmax(0,1fr)}.gather .head{grid-template-columns:minmax(0,1fr)}.gather .head h2{text-align:left}.gcard .t{min-height:0}}
+</style>
+<section class="band gather" id="schedule">
+ <div class="wrap">
+  <div class="head reveal"><div><span class="tag">Every Saturday</span></div><h2>Gatherings That Bring Us Together To Read, Talk And Grow.</h2></div>
+  <div class="ggrid">
+   <article class="gcard reveal"><div class="t"><h3>Afternoon Gathering</h3></div><p>Honest conversation around Scripture, without debate or performance, with this week's study guide in hand.</p><div class="meta"><span>Saturdays</span><span>2:00 PM</span><span>Free</span></div><a href="#join">Join this gathering<svg><use href="#arr"/></svg></a></article>
+   <article class="gcard reveal"><div class="t"><h3>Evening Gathering</h3></div><p>The same study and the same welcome, for anyone who can't make the afternoon table.</p><div class="meta"><span>Saturdays</span><span>8:30 PM</span><span>Free</span></div><a href="#join">Join this gathering<svg><use href="#arr"/></svg></a></article>
+   <article class="gcard reveal"><div class="t"><h3>Weekly Study Guide</h3></div><p>Reading notes and questions for each week of our 2027 plan, sent straight to you.</p><div class="meta"><span>Every week</span><span>Free</span></div><a href="#join">Get the guides<svg><use href="#arr"/></svg></a></article>
+  </div>
+ </div>
+</section>
+
+<style>
+.final{background:var(--deeper);color:var(--mist);overflow:hidden}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.final h2{font-size:clamp(40px,5vw,80px);line-height:1;color:var(--mist)}
+.final p{margin-top:22px;max-width:440px;color:#c9dde5;line-height:1.45}
+.final .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.final .when{margin-top:18px;font-size:15px;color:var(--sky)}
+.trio{position:relative;height:clamp(300px,30vw,440px)}
+.trio .arch{position:absolute;top:0;height:100%;width:44%;border:6px solid var(--deeper)}
+.trio .arch:nth-child(1){left:0;z-index:1}.trio .arch:nth-child(2){left:28%;z-index:2}.trio .arch:nth-child(3){left:56%;z-index:3}
+@media(max-width:860px){.final .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band final" id="join">
+ <div class="wrap">
+  <div class="reveal">
+   <h2>Find Your Place At The Table.</h2>
    <p>Join our weekly Bible study to share in honest conversation, weekly study guides, and a community learning to follow Jesus in everyday life</p>
-   <div class="acts"><a class="btn" href="#join">Join Our Study</a><a class="btn ghost" href="#expect">Explore 2027 Study Plan</a></div>
+   <div class="acts"><a class="btn" href="#join"><span>Join Our Study</span><i><svg><use href="#arr"/></svg></i></a><a class="btn light" href="#expect"><span>Explore 2027 Study Plan</span></a></div>
+   <p class="when">Every Saturday 2PM &amp; 8:30PM</p>
   </div>
- </section>
+  <div class="trio reveal" aria-hidden="true">
+   <div class="arch"><img src="img/round-table.jpg" alt="" loading="lazy" style="object-position:30% 50%"></div>
+   <div class="arch"><img src="img/toast.jpg" alt="" loading="lazy" style="object-position:35% 50%"></div>
+   <div class="arch"><img src="img/group-wide.jpg" alt="" loading="lazy" style="object-position:55% 60%"></div>
+  </div>
+ </div>
+</section>
 </main>
 
 <!-- ================= ABOUT ================= -->
 <style>
-.hero.about>img{object-position:50% 60%}
-.dark2{background:var(--deep2)}
-.dark2 h2{color:var(--sky2)}
-.intro .txt p{margin-top:0}
-.founders{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--deep2);align-items:center}
-.founders .pic{position:relative;aspect-ratio:640/608}
-.founders .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.founders .txt{padding:clamp(40px,5vw,72px) max(5vw,20px) clamp(40px,5vw,72px) clamp(32px,4.4vw,62px);max-width:600px}
-.founders .txt p{margin-top:14px;line-height:1.45}
-.founders .txt p+p{margin-top:20px}
-@media(max-width:820px){.founders{grid-template-columns:minmax(0,1fr)}.founders .pic{aspect-ratio:4/3.4}}
-.pillars{list-style:none;margin:0;padding:0}
-.pillars li{padding:14px 0 12px;border-bottom:1px solid var(--btn);line-height:1.4}
-.pillars li:first-child{padding-top:0}
-.pillars b{font-weight:700}
-.center{text-align:center;padding:clamp(72px,10vw,128px) 0}
-.center h2{color:var(--slate)}
-.center p{max-width:700px;margin:12px auto 0;color:var(--muted);line-height:1.45}
-.center .btn{margin-top:20px}
+.ahero .wrap{align-items:center}
+.ahero h1{font-size:clamp(52px,7vw,112px)}
+.ahero .pic{aspect-ratio:4/5}
+.ahero .pic .arch img{object-position:62% 55%}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:center}
+.intro .arch{aspect-ratio:4/5;width:min(100%,440px);background:var(--sky)}
+.intro .arch img{object-position:40% 50%}
+.intro p{font-size:clamp(19px,1.7vw,25px);line-height:1.38;color:var(--deep)}
+.intro p+p{margin-top:20px;font-size:16px;color:var(--muted)}
+@media(max-width:860px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+.astory p.more{margin-top:18px;font-size:16px;line-height:1.5;color:var(--muted);font-weight:400}
+.team{background:var(--deep);color:var(--mist)}
+.team .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:end}
+.team .head h2{text-align:right;color:var(--mist)}
+.tgrid{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(14px,1.8vw,24px)}
+.tgrid li{display:flex;flex-direction:column}
+.tgrid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.tgrid div{padding:14px 16px 16px;background:var(--sky);color:var(--deep)}
+.tgrid li:nth-child(4n+2) div{background:var(--sagel)}.tgrid li:nth-child(4n+3) div{background:#cfe0e6}.tgrid li:nth-child(4n+4) div{background:var(--mist)}
+.tgrid b{display:block;font-weight:500;font-size:clamp(15px,1.3vw,18px);line-height:1.25}
+.tgrid span{font-size:14px}
+@media(max-width:820px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.team .head{grid-template-columns:minmax(0,1fr)}.team .head h2{text-align:left}}
+@media(max-width:560px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.walk .panel{background:var(--white);border-radius:clamp(24px,3vw,44px);padding:clamp(40px,6vw,88px) clamp(24px,5vw,72px);text-align:center}
+.walk h2{max-width:18ch;margin-inline:auto}
+.walk p{max-width:640px;margin:18px auto 0;color:var(--muted);line-height:1.45}
+.walk .btn{margin-top:28px}
 </style>
 <main class="view" id="v-about" hidden>
- <section class="hero about">
-  <img src="img/group-wide.jpg" alt="The Kardia group gathered in a circle around a round table">
+ <section class="hero ahero">
   <div class="wrap">
    <div>
-    <h1>About Us</h1>
-    <p>We are a communal Bible study focused on embodied wisdom, the Kingdom of God, and shared life in Christ.</p>
+    <svg class="mark" aria-hidden="true"><use href="#star"/></svg>
+    <h1>About Us.</h1>
+    <div class="sub">
+     <p>We are a communal Bible study focused on embodied wisdom, the Kingdom of God, and shared life in Christ.</p>
+     <a class="btn" href="#join-list"><span>Join Us</span><i><svg><use href="#arr"/></svg></i></a>
+    </div>
    </div>
-   <div class="acts"><a class="btn" href="#join-list">Join Us</a><a class="btn ghost" href="#home">Latest Study</a></div>
+   <div class="pic"><div class="arch"><img src="img/group-wide.jpg" alt="The Kardia group gathered in a circle around a round table"></div></div>
   </div>
  </section>
 
- <section class="band dark2 intro">
-  <div class="wrap split">
-   <div class="txt">
-    <p>Everyday life is noisy, hurried, and fragmented. It is easy to stay busy and still feel thin inside, or to collect facts and debates without actually changing how we love, rest, and show up. We gather around Scripture to be formed into people of depth and wisdom in the middle of ordinary life, leaning on free resources like The Bible Project and Practicing the Way alongside books from voices like John Mark Comer, Tyler Staton, N.T. Wright, and Lucy Peppiatt.</p>
-   </div>
-   <div class="pic"><img src="img/round-table.jpg" alt="Members talking across the round table" loading="lazy"></div>
-  </div>
- </section>
-
- <section class="founders">
-  <div class="pic"><img src="img/founders.jpg" alt="Daniel Olorunnishola and Damilola Ajuwon smiling together" loading="lazy"></div>
-  <div class="txt dark2">
-   <h2>Why we started Kardia</h2>
-   <p>Kardia is led by Daniel Olorunnishola and his fiancée, Damilola Ajuwon. Over the past three years of walking closely with Jesus and learning from his teachings, their own faith has been deeply shaped by the very voices and resources that guide this study.</p>
-   <p>Kardia grew out of their shared desire to open a welcoming table where people can read Scripture honestly, ask real questions, and grow together without performance.</p>
-   <p>Anchored in Deuteronomy 4:6, they focus on embodied wisdom and the Kingdom of God on earth so our shared life makes God's goodness visible in everyday places.</p>
-  </div>
- </section>
-
-<style>
-.team{background:var(--deep2);padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,96px)}
-.team h2{color:var(--sky2)}
-.grid{list-style:none;margin:clamp(24px,3vw,32px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(36px,4vw,52px) clamp(16px,2.5vw,32px)}
-.grid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin-bottom:16px}
-.grid b{display:block;font-weight:500;font-size:clamp(15px,1.4vw,18px);color:#dbe9ee;line-height:1.3}
-.grid span{display:block;margin-top:4px;font-size:clamp(14px,1.2vw,16px);color:var(--sky2)}
-@media(max-width:820px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
- <section class="team" id="members">
+ <section class="band intro" id="about-intro">
   <div class="wrap">
-   <h2>Current Members</h2>
-   <ul class="grid">
-   <li><img src="img/team/daniel-abasiri.jpg" alt="Daniel Abasiri" loading="lazy" width="900" height="900"><b>Daniel Abasiri</b><span>Member</span></li>
-   <li><img src="img/team/amaka-ekeng.jpg" alt="Amaka Ekeng" loading="lazy" width="900" height="900"><b>Amaka Ekeng</b><span>Member</span></li>
-   <li><img src="img/team/oluwatobi-omoniyi.jpg" alt="Oluwatobi Omoniyi" loading="lazy" width="900" height="900"><b>Oluwatobi Omoniyi</b><span>Member</span></li>
-   <li><img src="img/team/fredrica-egbele.jpg?v=2" alt="Fredrica Egbele" loading="lazy" width="900" height="900"><b>Fredrica Egbele</b><span>Member</span></li>
-   <li><img src="img/team/elisha-olorunnishola.jpg" alt="Elisha Olorunnishola" loading="lazy" width="900" height="900"><b>Elisha Olorunnishola</b><span>Member</span></li>
-   <li><img src="img/team/greatness-eyenor.jpg" alt="Greatness Eyenor" loading="lazy" width="900" height="900"><b>Greatness Eyenor</b><span>Member</span></li>
-   <li><img src="img/team/eunice-olorunnishola.jpg" alt="Eunice Olorunnishola" loading="lazy" width="900" height="900"><b>Eunice Olorunnishola</b><span>Member</span></li>
-   <li><img src="img/team/excel-osekeh.jpg" alt="Excel Osekeh" loading="lazy" width="900" height="900"><b>Excel Osekeh</b><span>Member</span></li>
-   <li><img src="img/team/oluwatobi-bamidele.jpg" alt="Oluwatobi Bamidele" loading="lazy" width="900" height="900"><b>Oluwatobi Bamidele</b><span>Member</span></li>
-   <li><img src="img/team/emmanuel-kalango.jpg" alt="Emmanuel Kalango" loading="lazy" width="900" height="900"><b>Emmanuel Kalango</b><span>Member</span></li>
-   <li><img src="img/team/damilola-ajuwon.jpg" alt="Damilola Ajuwon" loading="lazy" width="900" height="900"><b>Damilola Ajuwon</b><span>Instructor</span></li>
-   <li><img src="img/team/daniel-olorunnishola.jpg" alt="Daniel Jinmi Olorunnishola" loading="lazy" width="900" height="900"><b>Daniel Jinmi Olorunnishola</b><span>Lead Instructor</span></li>
-   </ul>
-  </div>
- </section>
-
- <section class="band dark2">
-  <div class="wrap split">
-   <div class="txt">
-    <h2>A shared way of walking together</h2>
-    <p>Rather than treating study as a classroom or a debate stage, we practice simple habits that shape our hearts over time across our 2027 study plan in Wisdom, The Kingdom of God, and Community.</p>
+   <div class="arch reveal"><img src="img/round-table.jpg" alt="Members talking across the round table" loading="lazy"></div>
+   <div class="reveal">
+    <span class="tag">Why we gather</span>
+    <p>Everyday life is noisy, hurried, and fragmented. It is easy to stay busy and still feel thin inside, or to collect facts and debates without actually changing how we love, rest, and show up.</p>
+    <p>We gather around Scripture to be formed into people of depth and wisdom in the middle of ordinary life, leaning on free resources like The Bible Project and Practicing the Way alongside books from trusted teachers.</p>
    </div>
-   <ul class="pillars">
-    <li><b>Wisdom:</b> Discerning God's way in real decisions and daily pressures.</li>
-    <li><b>The Kingdom of God:</b> Letting Jesus' reign reshape how we treat money, rest, justice, and ordinary days.</li>
-    <li><b>Community:</b> Growing in honesty, prayer, and shared life side by side.</li>
-    <li><b>Practical Study:</b> Pairing Scripture with weekly study guides and trusted teaching so faith moves from our heads into our habits.</li>
-   </ul>
   </div>
  </section>
 
- <section class="band mist center">
+ <section class="band story astory">
   <div class="wrap">
-   <h2>Walk with us and keep the table going</h2>
+   <div class="reveal"><span class="tag">Our story</span><h2>Why We Started Kardia.</h2></div>
+   <div class="grid">
+    <p class="small reveal">Kardia is led by Daniel Olorunnishola and his fiancée, Damilola Ajuwon. Over the past three years of walking closely with Jesus and learning from his teachings, their own faith has been deeply shaped by the very voices and resources that guide this study.</p>
+    <div class="arch reveal"><img src="img/founders.jpg" alt="Daniel Olorunnishola and Damilola Ajuwon smiling together" loading="lazy"></div>
+    <div class="reveal">
+     <p class="big">Kardia grew out of their shared desire to open a welcoming table where people can read Scripture honestly, ask real questions, and grow together without performance.</p>
+     <p class="more">Anchored in Deuteronomy 4:6, they focus on embodied wisdom and the Kingdom of God on earth so our shared life makes God's goodness visible in everyday places.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band team" id="members">
+  <div class="wrap">
+   <div class="head reveal"><div><span class="tag">Current members</span></div><h2>The People Around Our Table.</h2></div>
+   <ul class="tgrid" id="tgrid"></ul>
+  </div>
+ </section>
+
+ <section class="band grow">
+  <div class="wrap">
+   <div class="head reveal"><div><span class="tag">How we walk</span></div><h2>A Shared Way Of Walking Together.</h2></div>
+   <div class="body">
+    <div class="photo reveal"><img src="img/conversation.jpg" alt="Two members in conversation beside the bookshelves" loading="lazy" style="object-position:30% 50%"></div>
+    <div class="reveal">
+     <ul class="list">
+      <li><svg aria-hidden="true"><use href="#star"/></svg><h3>Wisdom</h3><p>Discerning God's way in real decisions and daily pressures.</p></li>
+      <li><svg aria-hidden="true"><use href="#star"/></svg><h3>The Kingdom of God</h3><p>Letting Jesus' reign reshape how we treat money, rest, justice, and ordinary days.</p></li>
+      <li><svg aria-hidden="true"><use href="#star"/></svg><h3>Community</h3><p>Growing in honesty, prayer, and shared life side by side.</p></li>
+      <li><svg aria-hidden="true"><use href="#star"/></svg><h3>Practical Study</h3><p>Pairing Scripture with weekly study guides and trusted teaching so faith moves from our heads into our habits.</p></li>
+     </ul>
+     <p class="intro">Rather than treating study as a classroom or a debate stage, we practice simple habits that shape our hearts over time across our 2027 study plan.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band walk" style="background:var(--mist)">
+  <div class="wrap"><div class="panel reveal">
+   <span class="tag">Keep the table going</span>
+   <h2>Walk With Us And Keep The Table Going.</h2>
    <p>Kardia is built around shared participation and open access. Whether you bring a notebook, a hard question, or practical help to keep our gatherings running smoothly, every person at the table helps shape the life of the group</p>
-   <a class="btn" href="#join">Join the Study</a>
-  </div>
+   <a class="btn" href="#join"><span>Join the Study</span><i><svg><use href="#arr"/></svg></i></a>
+  </div></div>
  </section>
 
- <section class="ctab" id="join-list">
-  <div class="pic"><img src="img/conversation.jpg" alt="Two members in conversation beside the bookshelves" loading="lazy" style="object-position:30% 50%"></div>
-  <div class="txt">
-   <h2>Stay in the loop.</h2>
-   <p>Get weekly study guides, reading notes, and gathering updates sent straight to you.</p>
-   <div class="acts"><a class="btn" href="#join">Join Our List</a></div>
+ <section class="band final" id="join-list">
+  <div class="wrap">
+   <div class="reveal">
+    <h2>Stay In The Loop.</h2>
+    <p>Get weekly study guides, reading notes, and gathering updates sent straight to you.</p>
+    <div class="acts"><a class="btn" href="#join"><span>Join Our List</span><i><svg><use href="#arr"/></svg></i></a></div>
+   </div>
+   <div class="trio reveal" aria-hidden="true">
+    <div class="arch"><img src="img/support.jpg" alt="" loading="lazy" style="object-position:40% 50%"></div>
+    <div class="arch"><img src="img/conversation.jpg" alt="" loading="lazy" style="object-position:30% 50%"></div>
+    <div class="arch"><img src="img/hero-reading.jpg" alt="" loading="lazy" style="object-position:58% 50%"></div>
+   </div>
   </div>
  </section>
 </main>
 
+<!-- ============ FOOTER ============ -->
 <style>
-footer{background:var(--foot);color:#c9d0d3;padding:56px 0 48px}
-footer .wrap{border-top:1px solid rgba(255,255,255,.12);padding-top:32px}
-footer .logo img{height:38px;width:auto}
-.fcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:28px}
-.fcols h3{font-size:14px;font-weight:500;color:#8a9599;margin:0 0 14px}
+footer{background:var(--foot);color:#c9d0d3;padding:clamp(56px,6vw,80px) 0 0}
+.frow{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+footer .logo img{height:40px;width:auto}
+footer .tagline{margin-top:18px;max-width:300px;font-size:14px;color:#8e9a9e;line-height:1.5}
+.fcols h3{font-size:14px;font-weight:500;color:#8a9599;margin:0 0 18px;letter-spacing:0}
 .fcols ul{list-style:none;margin:0;padding:0}
-.fcols li+li{margin-top:12px}
-.fcols a{text-decoration:none;font-size:14.5px;font-weight:500}
+.fcols li+li{margin-top:14px}
+.fcols a{text-decoration:none;font-size:14px;font-weight:600}
 .fcols a:hover{color:#fff}
-.copy{margin-top:64px;font-size:14px;color:#a7b0b3}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:56px;padding-bottom:28px;font-size:14px;color:#a7b0b3}
+.fticker{overflow:hidden;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
+.fticker .track{animation-duration:46s;animation-direction:reverse}
+@media(max-width:700px){.frow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.frow>div:first-child{grid-column:1/-1}}
 </style>
-<footer>
+<footer id="contact">
  <div class="wrap">
-  <a class="logo" href="#home" aria-label="Kardia Bible Study home"><img src="img/logo.svg" alt="Kardia Bible Study" width="105" height="38"></a>
-  <div class="fcols">
-   <div><h3>Useful Links</h3><ul>
+  <div class="frow">
+   <div><a class="logo" href="#home" aria-label="Kardia Bible Study home"><img src="img/logo.svg" alt="Kardia Bible Study" width="110" height="40"></a><p class="tagline">A discipleship community focused on embodied wisdom, the Kingdom of God, and shared life in Christ.</p></div>
+   <div class="fcols"><h3>Useful Links</h3><ul>
     <li><a href="#about">About Us</a></li>
     <li><a href="#expect">2027 Study Plan</a></li>
-    <li><a href="#reflections">Weekly Guides</a></li>
+    <li><a href="#schedule">Weekly Guides</a></li>
     <li><a href="#join">Join the Study</a></li>
    </ul></div>
-   <div><h3>Social</h3><ul>
+   <div class="fcols"><h3>Social</h3><ul>
     <li><a href="#home">Instagram</a></li>
     <li><a href="#home">WhatsApp / Community Chat</a></li>
     <li><a href="#home">Email Us</a></li>
    </ul></div>
   </div>
-  <p class="copy">© 2027 Kardia Bible Study. All rights reserved.</p>
+  <p class="copy"><span>© 2027 Kardia Bible Study. All rights reserved.</span><span>Designed By Daniel Jinmi O.</span></p>
  </div>
+ <div class="fticker"><div class="track" id="ftrack" aria-hidden="true"></div></div>
 </footer>
 
 <script>
 {
+const members=[
+ ['daniel-abasiri','Daniel Abasiri','Member'],['amaka-ekeng','Amaka Ekeng','Member'],['oluwatobi-omoniyi','Oluwatobi Omoniyi','Member'],['fredrica-egbele','Fredrica Egbele','Member'],
+ ['elisha-olorunnishola','Elisha Olorunnishola','Member'],['greatness-eyenor','Greatness Eyenor','Member'],['eunice-olorunnishola','Eunice Olorunnishola','Member'],['excel-osekeh','Excel Osekeh','Member'],
+ ['oluwatobi-bamidele','Oluwatobi Bamidele','Member'],['emmanuel-kalango','Emmanuel Kalango','Member'],['damilola-ajuwon','Damilola Ajuwon','Instructor'],['daniel-olorunnishola','Daniel Jinmi Olorunnishola','Lead Instructor']];
+const src=f=>'img/team/'+f+'.jpg'+(f==='fredrica-egbele'?'?v=2':'');
+document.getElementById('tgrid').innerHTML=members.map(([f,n,r])=>`<li><img src="${src(f)}" alt="${n}" loading="lazy" width="900" height="900"><div><b>${n}</b><span>${r}</span></div></li>`).join('');
+const leaders=members.slice(-2).reverse(), rest=members.slice(0,-2);
+document.getElementById('rail').innerHTML=[...rest,...leaders].map(([f,n,r])=>`<figure class="mcard" style="margin:0"><img src="${src(f)}" alt="${n}" loading="lazy" width="900" height="900"><div><b>${n}</b><span>${r}</span></div></figure>`).join('');
+
+const words=['Wisdom','The Kingdom of God','Community','Practice','Prayer','Scripture','Shared Life','Every Saturday'];
+const chips=words.map((w,i)=>`<span class="chip c${i%4+1}"><svg><use href="#star"/></svg>${w}</span>`).join('');
+for(const id of ['track','ftrack']) document.getElementById(id).innerHTML=chips+chips;
+
+const rail=document.getElementById('rail');
+const step=()=>rail.querySelector('.mcard').offsetWidth+18;
+document.getElementById('next').addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));
+document.getElementById('prev').addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();rail.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:-step(),behavior:'smooth'})}});
+
+const pg=document.getElementById('pgrid');
+[...pg.children].forEach((c,i)=>c.style.setProperty('--i',i));
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{threshold:.15,rootMargin:'0px 0px -8% 0px'}):null;
+const watch=()=>{for(const el of document.querySelectorAll('.reveal:not(.in),#stairs:not(.in),#pgrid:not(.in)')){if(io)io.observe(el);else el.classList.add('in')}};
+if(io) pg.classList.add('anim');
+
 const nav=document.getElementById('nav'),menu=document.getElementById('menu');
 const home=document.getElementById('v-home'),about=document.getElementById('v-about');
-const homeIds=['gatherings','expect','reflections','join','top'];
-const aboutIds=['join-list'];
+function setMenu(o){nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu')}
 function route(){
   const h=location.hash.slice(1)||'home';
   const isAbout=h==='about'||!!about.querySelector('#'+CSS.escape(h));
@@ -336,16 +530,19 @@ function route(){
   about.hidden=!isAbout; home.hidden=isAbout;
   document.querySelector('[data-v="about"]').toggleAttribute('aria-current',isAbout);
   document.title=isAbout?'About | Kardia Bible Study':'Kardia Bible Study';
-  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
+  setMenu(false); watch();
   const el=(h==='home'||h==='about')?null:document.getElementById(h);
-  if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:was===isAbout?'smooth':'auto'}));
-  else window.scrollTo(0,0);
-  onScroll();
+  if(!el){window.scrollTo(0,0);return}
+  const smooth=was===isAbout&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto';
+  requestAnimationFrame(()=>el.scrollIntoView({behavior:smooth}));
 }
-function onScroll(){nav.classList.toggle('solid',scrollY>40)}
-menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
-addEventListener('hashchange',route);addEventListener('scroll',onScroll,{passive:true});
+menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+document.addEventListener('click',e=>{
+  if(nav.classList.contains('open')&&!nav.contains(e.target)) setMenu(false);
+  const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+addEventListener('hashchange',route);
 route();
 }
 </script>
