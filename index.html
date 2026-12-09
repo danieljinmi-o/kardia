@@ -501,7 +501,7 @@ const members=[
  ['oluwatobi-bamidele','Oluwatobi Bamidele','Member'],['emmanuel-kalango','Emmanuel Kalango','Member'],['damilola-ajuwon','Damilola Ajuwon','Instructor'],['daniel-olorunnishola','Daniel Jinmi Olorunnishola','Lead Instructor']];
 const src=f=>'img/team/'+f+'.jpg'+(f==='fredrica-egbele'?'?v=2':'');
 document.getElementById('tgrid').innerHTML=members.map(([f,n,r])=>`<li><img src="${src(f)}" alt="${n}" loading="lazy" width="900" height="900"><div><b>${n}</b><span>${r}</span></div></li>`).join('');
-const leaders=members.slice(-2).reverse(), rest=members.slice(0,-2);
+const leaders=members.slice(-2), rest=members.slice(0,-2);
 document.getElementById('rail').innerHTML=[...rest,...leaders].map(([f,n,r])=>`<figure class="mcard" style="margin:0"><img src="${src(f)}" alt="${n}" loading="lazy" width="900" height="900"><div><b>${n}</b><span>${r}</span></div></figure>`).join('');
 
 const words=['Wisdom','The Kingdom of God','Community','Practice','Prayer','Scripture','Shared Life','Every Saturday'];
